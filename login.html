@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SecureBank — Sign In</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0b1628;
+  --navy2: #0f1e35;
+  --navy3: #162540;
+  --gold: #c9a84c;
+  --gold2: #e8c96a;
+  --cream: #f5f0e8;
+  --text: #e8e4dc;
+  --muted: #8a9bb5;
+  --error: #e05555;
+  --success: #4eb87a;
+  --border: rgba(201,168,76,0.2);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--navy);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 480px;
+}
+
+.hero {
+  background: var(--navy2);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 60px;
+  border-right: 1px solid var(--border);
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  width: 600px; height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(201,168,76,0.07) 0%, transparent 70%);
+  top: -150px; left: -150px;
+}
+
+.hero-grid {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.bank-logo {
+  position: relative; z-index: 1;
+  display: flex; align-items: center; gap: 14px;
+  margin-bottom: 60px;
+}
+.bank-logo .icon {
+  width: 48px; height: 48px;
+  background: var(--gold);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px;
+}
+.bank-logo .name {
+  font-family: 'DM Serif Display', serif;
+  font-size: 26px; color: #fff; letter-spacing: 1px;
+}
+.bank-logo .name span { color: var(--gold); }
+
+.hero-headline {
+  position: relative; z-index: 1;
+}
+.hero-headline h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 48px; line-height: 1.15;
+  color: #fff; margin-bottom: 20px;
+}
+.hero-headline h1 em { color: var(--gold); font-style: italic; }
+.hero-headline p {
+  font-size: 16px; color: var(--muted);
+  line-height: 1.7; max-width: 380px;
+}
+
+.hero-stats {
+  position: relative; z-index: 1;
+  display: flex; gap: 32px; margin-top: 48px;
+}
+.hero-stats .stat-item .val {
+  font-family: 'DM Serif Display', serif;
+  font-size: 28px; color: var(--gold);
+}
+.hero-stats .stat-item .lbl {
+  font-size: 12px; color: var(--muted); margin-top: 2px;
+  text-transform: uppercase; letter-spacing: 1px;
+}
+
+.vuln-banner {
+  position: relative; z-index: 1;
+  margin-top: auto;
+  background: rgba(224, 85, 85, 0.1);
+  border: 1px solid rgba(224,85,85,0.35);
+  border-radius: 8px; padding: 14px 18px;
+  font-family: 'DM Mono', monospace; font-size: 11px;
+  color: #e07070; line-height: 1.7;
+}
+.vuln-banner strong { color: #ff7070; display: block; margin-bottom: 4px; font-size: 12px; }
+
+.login-side {
+  display: flex; flex-direction: column;
+  justify-content: center;
+  padding: 60px 48px;
+  background: var(--navy3);
+}
+
+.login-header { margin-bottom: 36px; }
+.login-header h2 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 32px; color: #fff; margin-bottom: 8px;
+}
+.login-header p { font-size: 14px; color: var(--muted); }
+
+.form-field {
+  display: flex; flex-direction: column; gap: 7px;
+  margin-bottom: 20px;
+}
+.form-field label {
+  font-size: 12px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 1.2px;
+  color: var(--muted);
+}
+.form-field input {
+  background: var(--navy2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px 16px;
+  color: #fff;
+  font-family: 'DM Mono', monospace;
+  font-size: 14px;
+  outline: none;
+}
+.form-field input:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(201,168,76,0.12);
+}
+
+.remember-row {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 28px; font-size: 13px;
+}
+.remember-row label { display: flex; align-items: center; gap: 8px; color: var(--muted); cursor: pointer; }
+.remember-row a { color: var(--gold); text-decoration: none; }
+
+.btn-signin {
+  width: 100%;
+  background: linear-gradient(135deg, var(--gold) 0%, #b8921e 100%);
+  color: var(--navy);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px; font-weight: 600;
+  border: none; border-radius: 8px;
+  padding: 15px;
+  cursor: pointer;
+}
+.btn-signin:hover { opacity: 0.9; }
+
+.divider {
+  display: flex; align-items: center; gap: 16px;
+  margin: 24px 0; color: var(--muted); font-size: 12px;
+}
+.divider::before, .divider::after {
+  content: ''; flex: 1; height: 1px; background: var(--border);
+}
+
+.register-link {
+  text-align: center; font-size: 14px; color: var(--muted);
+}
+.register-link a { color: var(--gold); text-decoration: none; }
+
+.alert {
+  padding: 12px 16px;
+  border-radius: 7px;
+  font-size: 13px;
+  margin-bottom: 20px;
+}
+.alert-error {
+  background: rgba(224,85,85,0.1);
+  border: 1px solid rgba(224,85,85,0.4);
+  color: #e07070;
+}
+
+.footer-note {
+  margin-top: 36px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+  font-size: 11px; color: var(--muted);
+  font-family: 'DM Mono', monospace;
+  line-height: 1.8;
+}
+
+@media (max-width: 900px) {
+  body { grid-template-columns: 1fr; }
+  .hero { display: none; }
+  .login-side { padding: 40px 28px; }
+}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-grid"></div>
+  <div class="bank-logo">
+    <div class="icon">🏦</div>
+    <div class="name">Secure<span>Bank</span></div>
+  </div>
+  <div class="hero-headline">
+    <h1>Banking that <em>works</em><br>for you.</h1>
+    <p>Manage your accounts, transfer money, and track payments — all in one place.</p>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-item"><div class="val">2.4M</div><div class="lbl">Customers</div></div>
+    <div class="stat-item"><div class="val">£12B</div><div class="lbl">Assets</div></div>
+    <div class="stat-item"><div class="val">99.9%</div><div class="lbl">Uptime</div></div>
+  </div>
+  <div class="vuln-banner">
+    <strong>⚠ LAB ENVIRONMENT — CC5009NI Coursework</strong>
+    Admin: admin / password123 | Client: john / letmein<br>
+    Transfer money · Make payments · Track charges
+  </div>
+</div>
+
+<div class="login-side">
+  <div class="login-header">
+    <h2>Welcome back</h2>
+    <p>Sign in to your SecureBank account</p>
+  </div>
+
+  <!--ERROR-->
+
+  <form method="POST" action="/login" autocomplete="off">
+    <div class="form-field">
+      <label>Username</label>
+      <input type="text" name="username" placeholder="admin, john, alice, bob..." required>
+    </div>
+
+    <div class="form-field">
+      <label>Password</label>
+      <input type="password" name="password" placeholder="Enter your password" required>
+    </div>
+
+    <div class="remember-row">
+      <label><input type="checkbox" name="remember"> Remember me</label>
+      <a href="#">Forgot password?</a>
+    </div>
+
+    <button type="submit" class="btn-signin">Sign In →</button>
+  </form>
+
+  <div class="divider">or</div>
+
+  <div class="register-link">
+    Don't have an account? <a href="/register">Create account</a>
+  </div>
+
+  <div class="footer-note">
+    // Test Accounts:<br>
+    // admin/password123 (Admin) · john/letmein · alice/qwerty · bob/123456<br>
+    // manager/P@ssw0rd1 · david/Summer2024! · emma/Fluffy99!
+  </div>
+</div>
+
+</body>
+</html>

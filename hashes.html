@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SecureBank — Exposed Hash Dump</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy:#0b1628; --navy2:#0f1e35; --navy3:#162540;
+  --gold:#c9a84c; --gold2:#e8c96a;
+  --text:#e8e4dc; --muted:#8a9bb5; --error:#e05555; --success:#4eb87a;
+  --border:rgba(201,168,76,0.2); --border2:rgba(255,255,255,0.07);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background:var(--navy); color:var(--text); font-family:'DM Sans',sans-serif; min-height:100vh; }
+nav {
+  background:var(--navy2); border-bottom:1px solid var(--border);
+  padding:0 32px; height:60px; display:flex; align-items:center; gap:32px;
+}
+.nav-logo { font-family:'DM Serif Display',serif; font-size:20px; color:#fff; }
+.nav-logo span { color:var(--gold); }
+nav a { color:var(--muted); text-decoration:none; font-size:13px; }
+nav a:hover { color:var(--gold); }
+.page { max-width:900px; margin:0 auto; padding:36px 28px; }
+.alert-banner {
+  background:rgba(224,85,85,0.1); border:1px solid rgba(224,85,85,0.4);
+  border-radius:10px; padding:16px 20px; margin-bottom:28px;
+  font-family:'DM Mono',monospace; font-size:12px; color:#e07070; line-height:1.8;
+}
+.alert-banner strong { color:#ff8080; display:block; font-size:13px; margin-bottom:4px; }
+h1 { font-family:'DM Serif Display',serif; font-size:30px; color:#fff; margin-bottom:6px; }
+p.sub { color:var(--muted); font-size:14px; margin-bottom:24px; }
+.cmd-row {
+  background:var(--navy2); border:1px solid var(--border);
+  border-radius:10px; padding:16px 20px; margin-bottom:24px;
+  font-family:'DM Mono',monospace; font-size:12px; color:var(--gold2); line-height:2;
+}
+.cmd-row .comment { color:var(--muted); }
+table { width:100%; border-collapse:collapse; }
+thead th {
+  background:var(--navy3); padding:12px 16px; text-align:left;
+  font-size:11px; text-transform:uppercase; letter-spacing:1px; color:var(--muted);
+  border-bottom:1px solid var(--border);
+}
+tbody tr { border-bottom:1px solid var(--border2); }
+tbody tr:hover { background:var(--navy2); }
+td { padding:12px 16px; font-family:'DM Mono',monospace; font-size:13px; }
+td.hash { color:var(--gold2); font-size:12px; word-break:break-all; }
+td.muted { color:var(--muted); font-size:12px; }
+.panel { background:var(--navy2); border:1px solid var(--border); border-radius:12px; overflow:hidden; }
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-logo">Secure<span>Bank</span></div>
+  <a href="/attacks">Attack Panel</a>
+  <a href="/login">Login</a>
+  <a href="/dashboard">Dashboard</a>
+  <a href="/api/hashes" target="_blank">Raw JSON</a>
+</nav>
+<div class="page">
+  <div class="alert-banner">
+    <strong>⚠ INTENTIONAL VULNERABILITY — Exposed Password Hash Dump (Rainbow Table Attack Demo)</strong>
+    This endpoint simulates a stolen database table. Passwords are hashed with MD5 — no salt, no bcrypt, no Argon2.<br>
+    An attacker with this file can recover all plaintext passwords using a rainbow table or Hashcat in seconds.
+  </div>
+  <h1>🗃 Password Hash Database</h1>
+  <p class="sub">Simulated leaked credential table — MD5 (unsalted). Use with Hashcat or John the Ripper.</p>
+  <div class="cmd-row">
+    <span class="comment"># Save hashes to file</span><br>
+    curl http://localhost:5000/api/hashes | python3 -c "import sys,json; [print(v) for v in json.load(sys.stdin)['hashes'].values()]" &gt; hashes.txt<br><br>
+    <span class="comment"># Crack with Hashcat (GPU accelerated)</span><br>
+    hashcat -m 0 hashes.txt /usr/share/wordlists/rockyou.txt --show<br><br>
+    <span class="comment"># Crack with John the Ripper</span><br>
+    john --format=raw-md5 hashes.txt --wordlist=rockyou.txt
+  </div>
+  <div class="panel">
+    <table>
+      <thead>
+        <tr><th>Username</th><th>Hash (MD5)</th><th>Algorithm</th></tr>
+      </thead>
+      <tbody>{{HASH_TABLE}}</tbody>
+    </table>
+  </div>
+</div>
+</body>
+</html>

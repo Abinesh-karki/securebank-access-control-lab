@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SecureBank — Create Account</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0b1628;
+  --navy2: #0f1e35;
+  --navy3: #162540;
+  --gold: #c9a84c;
+  --text: #e8e4dc;
+  --muted: #8a9bb5;
+  --border: rgba(201,168,76,0.2);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  background: var(--navy);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  min-height: 100vh;
+  display: flex; align-items: center; justify-content: center;
+}
+.card {
+  background: var(--navy2);
+  border: 1px solid var(--border);
+  border-radius: 16px; padding: 48px;
+  width: 100%; max-width: 480px;
+}
+.logo {
+  font-family: 'DM Serif Display', serif;
+  font-size: 24px; color: #fff; margin-bottom: 8px;
+}
+.logo span { color: var(--gold); }
+h2 { font-family: 'DM Serif Display', serif; font-size: 28px; color: #fff; margin-bottom: 6px; }
+p.sub { font-size: 14px; color: var(--muted); margin-bottom: 28px; }
+.form-field { display: flex; flex-direction: column; gap: 7px; margin-bottom: 18px; }
+.form-field label { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 1.2px; color: var(--muted); }
+.form-field input {
+  background: var(--navy); border: 1px solid var(--border);
+  border-radius: 8px; padding: 13px 16px; color: #fff;
+  font-family: 'DM Mono', monospace; font-size: 14px; outline: none;
+}
+.form-field input:focus { border-color: var(--gold); }
+.btn {
+  width: 100%; background: linear-gradient(135deg, var(--gold) 0%, #b8921e 100%);
+  color: var(--navy); font-family: 'DM Sans', sans-serif;
+  font-size: 15px; font-weight: 600; border: none; border-radius: 8px;
+  padding: 14px; cursor: pointer; margin-top: 8px;
+}
+.back { display: block; text-align: center; margin-top: 20px; font-size: 14px; color: var(--muted); }
+.back a { color: var(--gold); text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="logo">Secure<span>Bank</span></div>
+  <h2>Create account</h2>
+  <p class="sub">Join SecureBank today — it only takes a minute.</p>
+  <form method="POST" action="/register">
+    <div class="form-field">
+      <label>Full Name</label>
+      <input type="text" name="fullname" placeholder="Your full name">
+    </div>
+    <div class="form-field">
+      <label>Username</label>
+      <input type="text" name="username" placeholder="Choose a username">
+    </div>
+    <div class="form-field">
+      <label>Email</label>
+      <input type="email" name="email" placeholder="your@email.com">
+    </div>
+    <div class="form-field">
+      <label>Password</label>
+      <input type="password" name="password" placeholder="Choose a password">
+    </div>
+    <button type="submit" class="btn">Create Account →</button>
+  </form>
+  <span class="back"><a href="/login">← Back to sign in</a></span>
+</div>
+</body>
+</html>

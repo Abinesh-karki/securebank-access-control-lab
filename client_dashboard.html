@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SecureBank — My Account</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0b1628;
+  --navy2: #0f1e35;
+  --navy3: #162540;
+  --navy4: #1a2d4a;
+  --gold: #c9a84c;
+  --gold2: #e8c96a;
+  --text: #e8e4dc;
+  --muted: #8a9bb5;
+  --error: #e05555;
+  --success: #4eb87a;
+  --warning: #f0a840;
+  --border: rgba(201,168,76,0.2);
+  --border2: rgba(255,255,255,0.07);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--navy);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  min-height: 100vh;
+}
+
+.topnav {
+  background: var(--navy2);
+  border-bottom: 1px solid var(--border);
+  padding: 0 32px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav-logo {
+  font-family: 'DM Serif Display', serif;
+  font-size: 22px;
+  color: #fff;
+}
+.nav-logo span { color: var(--gold); }
+
+.nav-links {
+  display: flex;
+  gap: 8px;
+}
+
+.nav-links a {
+  padding: 0 20px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--muted);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+}
+.nav-links a:hover { color: var(--text); }
+.nav-links a.active { color: var(--gold); border-bottom-color: var(--gold); }
+
+.nav-user {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold) 0%, #8b6420 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px;
+}
+
+.welcome-card {
+  background: linear-gradient(135deg, var(--navy2) 0%, var(--navy3) 100%);
+  border-radius: 16px;
+  padding: 28px;
+  margin-bottom: 32px;
+  border: 1px solid var(--border);
+}
+
+.welcome-card h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+
+.welcome-card .account-info {
+  color: var(--muted);
+  font-size: 14px;
+  margin-top: 12px;
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.balance-card {
+  background: linear-gradient(135deg, #1a2f1a 0%, #0f1e0f 100%);
+  border: 1px solid rgba(78,184,122,0.3);
+  border-radius: 20px;
+  padding: 28px;
+  margin-bottom: 32px;
+  text-align: center;
+}
+
+.balance-card .label {
+  font-size: 14px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+}
+
+.balance-card .amount {
+  font-family: 'DM Serif Display', serif;
+  font-size: 48px;
+  color: var(--success);
+}
+
+.section {
+  background: var(--navy2);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  margin-bottom: 32px;
+  overflow: hidden;
+}
+
+.section-header {
+  background: var(--navy3);
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--border2);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.section-header h2 {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--gold) 0%, #b8921e 100%);
+  color: var(--navy);
+  border: none;
+  padding: 10px 24px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.btn-secondary {
+  background: var(--navy4);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 8px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.btn-danger {
+  background: rgba(224,85,85,0.2);
+  border: 1px solid rgba(224,85,85,0.4);
+  color: #e07070;
+  padding: 8px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.form-group input, .form-group select, .form-group textarea {
+  width: 100%;
+  background: var(--navy);
+  border: 1px solid var(--border);
+  padding: 10px 14px;
+  border-radius: 8px;
+  color: white;
+  font-family: inherit;
+}
+
+.form-group input:focus, .form-group select:focus {
+  outline: none;
+  border-color: var(--gold);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th {
+  text-align: left;
+  padding: 12px 16px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--muted);
+  border-bottom: 1px solid var(--border2);
+}
+
+td {
+  padding: 12px 16px;
+  font-size: 13px;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.td-amount.neg { color: #e07070; }
+.td-amount.pos { color: #4eb87a; }
+
+.td-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.badge-completed { background: rgba(78,184,122,0.15); color: #4eb87a; }
+.badge-pending { background: rgba(240,168,64,0.15); color: #f0a840; }
+
+.modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.8);
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: var(--navy2);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 28px;
+  width: 90%;
+  max-width: 500px;
+}
+
+.modal-content h3 {
+  margin-bottom: 20px;
+  font-size: 20px;
+}
+
+.toast {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: var(--success);
+  color: white;
+  padding: 12px 20px;
+  border-radius: 8px;
+  display: none;
+  z-index: 1100;
+}
+
+.toast.error { background: var(--error); }
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="nav-logo">Secure<span>Bank</span></div>
+  <div class="nav-links">
+    <a class="active" onclick="showSection('overview')">🏠 Overview</a>
+    <a onclick="showSection('transfer')">💸 Transfer</a>
+    <a onclick="showSection('payments')">💳 Payments</a>
+    <a onclick="showSection('settings')">⚙️ Settings</a>
+  </div>
+  <div class="nav-user">
+    <div class="avatar">{{USERNAME|slice:0:1|upper}}</div>
+    <span>{{USERNAME}}</span>
+    <a href="/logout" style="color:var(--muted); text-decoration:none;">Sign out</a>
+  </div>
+</nav>
+
+<div class="page">
+  <!-- Overview Section -->
+  <div id="overview-section">
+    <div class="welcome-card">
+      <h1>Welcome back, {{FULLNAME}} 👋</h1>
+      <div class="account-info">
+        <span>🏦 Account: {{ACCOUNT_NUMBER}}</span>
+        <span>📧 {{EMAIL}}</span>
+        <span>🕐 Member since 2024</span>
+      </div>
+    </div>
+
+    <div class="balance-card">
+      <div class="label">Available Balance</div>
+      <div class="amount">£{{BALANCE}}</div>
+    </div>
+
+    <div class="section">
+      <div class="section-header">
+        <h2>📋 Recent Transactions</h2>
+      </div>
+      <div style="overflow-x: auto;">
+        <table>
+          <thead>
+            <tr><th>Date</th><th>Counterparty</th><th>Description</th><th>Amount</th><th>Status</th></tr>
+          </thead>
+          <tbody id="transactions-tbody">
+            {{USER_TRANSACTIONS}}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Transfer Section - FIXED with correct ID -->
+  <div id="transfer-section" style="display:none;">
+    <div class="section">
+      <div class="section-header">
+        <h2>💸 Make a Transfer</h2>
+      </div>
+      <div style="padding: 24px;">
+        <div class="form-group">
+          <label>Recipient Username</label>
+          <input type="text" id="transfer-to" placeholder="e.g., alice, bob, sarah">
+        </div>
+        <div class="form-group">
+          <label>Amount (£)</label>
+          <input type="number" id="transfer-amount" step="0.01" min="0.01">
+        </div>
+        <div class="form-group">
+          <label>Description (optional)</label>
+          <input type="text" id="transfer-desc" placeholder="Payment for...">
+        </div>
+        <button class="btn-primary" onclick="sendMoney()" style="width:100%">Send Money →</button>
+        
+        <div style="margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--border2);">
+          <h3 style="margin-bottom: 12px;">Quick Transfer</h3>
+          <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+            <button class="btn-secondary" onclick="quickTransferFixed('alice')">Alice</button>
+            <button class="btn-secondary" onclick="quickTransferFixed('bob')">Bob</button>
+            <button class="btn-secondary" onclick="quickTransferFixed('sarah')">Sarah</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Payments Section -->
+  <div id="payments-section" style="display:none;">
+    <div class="section">
+      <div class="section-header">
+        <h2>💳 Make a Payment</h2>
+      </div>
+      <div style="padding: 24px;">
+        <div class="form-group">
+          <label>Payment Type</label>
+          <select id="payment-type">
+            <option value="bill">Utility Bill</option>
+            <option value="subscription">Subscription</option>
+            <option value="loan">Loan Payment</option>
+            <option value="credit_card">Credit Card</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Amount (£)</label>
+          <input type="number" id="payment-amount" step="0.01" min="0.01">
+        </div>
+        <div class="form-group">
+          <label>Description</label>
+          <input type="text" id="payment-desc" placeholder="e.g., Electricity bill, Netflix, etc.">
+        </div>
+        <div class="form-group" style="background: var(--navy); padding: 12px; border-radius: 8px;">
+          <small style="color: var(--muted);">ℹ️ Bank processing fee: <strong>1%</strong> of payment amount</small>
+        </div>
+        <button class="btn-primary" onclick="makePayment()" style="width:100%">Make Payment →</button>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header">
+        <h2>📜 Payment History</h2>
+      </div>
+      <div style="overflow-x: auto;">
+        <table>
+          <thead>
+            <tr><th>Date</th><th>Type</th><th>Amount</th><th>Bank Charge</th><th>Description</th><th>Status</th></tr>
+          </thead>
+          <tbody id="payments-tbody">
+            {{USER_PAYMENTS}}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings Section -->
+  <div id="settings-section" style="display:none;">
+    <div class="section">
+      <div class="section-header">
+        <h2>⚙️ Account Settings</h2>
+      </div>
+      <div style="padding: 24px;">
+        <div style="margin-bottom: 32px;">
+          <h3 style="margin-bottom: 16px;">Contact Support</h3>
+          <div class="form-group">
+            <label>Subject</label>
+            <input type="text" id="support-subject">
+          </div>
+          <div class="form-group">
+            <label>Message</label>
+            <textarea id="support-message" rows="4"></textarea>
+          </div>
+          <button class="btn-primary" onclick="submitTicket()">Submit Ticket →</button>
+        </div>
+
+        <div style="margin-bottom: 32px; padding-top: 24px; border-top: 1px solid var(--border2);">
+          <h3 style="margin-bottom: 16px; color: var(--warning);">Danger Zone</h3>
+          <div style="background: rgba(224,85,85,0.05); border: 1px solid rgba(224,85,85,0.3); border-radius: 12px; padding: 20px;">
+            <p style="margin-bottom: 16px; font-size: 14px;">⚠️ Deactivating your account will permanently disable access. All funds will be frozen pending review.</p>
+            <button class="btn-danger" onclick="deactivateAccount()">Deactivate My Account</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+let currentBalance = parseFloat('{{BALANCE}}') || 0;
+
+function showToast(message, isError = false) {
+  const toast = document.getElementById('toast');
+  toast.textContent = message;
+  toast.className = 'toast' + (isError ? ' error' : '');
+  toast.style.display = 'block';
+  setTimeout(() => toast.style.display = 'none', 3000);
+}
+
+function showSection(section) {
+  const overview = document.getElementById('overview-section');
+  const transfer = document.getElementById('transfer-section');
+  const payments = document.getElementById('payments-section');
+  const settings = document.getElementById('settings-section');
+  
+  if (overview) overview.style.display = section === 'overview' ? 'block' : 'none';
+  if (transfer) transfer.style.display = section === 'transfer' ? 'block' : 'none';
+  if (payments) payments.style.display = section === 'payments' ? 'block' : 'none';
+  if (settings) settings.style.display = section === 'settings' ? 'block' : 'none';
+  
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+  if (event && event.target) event.target.classList.add('active');
+}
+
+// ============ TRANSFER FUNCTIONS ============
+async function sendMoney() {
+  const to = document.getElementById('transfer-to').value;
+  const amount = parseFloat(document.getElementById('transfer-amount').value);
+  const desc = document.getElementById('transfer-desc').value || "Transfer";
+  
+  if (!to) {
+    showToast('Please enter a recipient', true);
+    return;
+  }
+  if (!amount || amount <= 0) {
+    showToast('Please enter a valid amount', true);
+    return;
+  }
+  
+  try {
+    const response = await fetch('/api/transfer', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ to: to, amount: amount, description: desc })
+    });
+    const result = await response.json();
+    
+    if (result.success) {
+      showToast(result.message);
+      setTimeout(() => location.reload(), 1500);
+    } else {
+      showToast(result.error || 'Transfer failed', true);
+    }
+  } catch (err) {
+    showToast('Error: ' + err.message, true);
+  }
+}
+
+async function quickTransferFixed(to) {
+  const amount = parseFloat(prompt(`Enter amount to send to ${to}:`, "10.00"));
+  if (amount && amount > 0) {
+    try {
+      const response = await fetch('/api/transfer', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ to: to, amount: amount, description: "Quick transfer" })
+      });
+      const result = await response.json();
+      if (result.success) {
+        showToast(result.message);
+        setTimeout(() => location.reload(), 1500);
+      } else {
+        showToast(result.error || 'Transfer failed', true);
+      }
+    } catch (err) {
+      showToast('Error: ' + err.message, true);
+    }
+  }
+}
+
+// ============ PAYMENT FUNCTION ============
+async function makePayment() {
+  const type = document.getElementById('payment-type').value;
+  const amount = parseFloat(document.getElementById('payment-amount').value);
+  const description = document.getElementById('payment-desc').value;
+  
+  if (!amount || amount <= 0) {
+    showToast('Please enter a valid amount', true);
+    return;
+  }
+  if (!description) {
+    showToast('Please enter a description', true);
+    return;
+  }
+  
+  try {
+    const response = await fetch('/api/make-payment', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ type: type, amount: amount, description: description })
+    });
+    const result = await response.json();
+    
+    if (result.success) {
+      showToast(result.message);
+      setTimeout(() => location.reload(), 1500);
+    } else {
+      showToast(result.error || 'Payment failed', true);
+    }
+  } catch (err) {
+    showToast('Error: ' + err.message, true);
+  }
+}
+
+// ============ SUPPORT TICKET FUNCTION ============
+async function submitTicket() {
+  const subject = document.getElementById('support-subject').value;
+  const message = document.getElementById('support-message').value;
+  
+  if (!subject || !message) {
+    showToast('Please enter both subject and message', true);
+    return;
+  }
+  
+  try {
+    const response = await fetch('/api/support-ticket', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ subject: subject, message: message })
+    });
+    const result = await response.json();
+    
+    if (result.success) {
+      showToast(result.message);
+      document.getElementById('support-subject').value = '';
+      document.getElementById('support-message').value = '';
+    } else {
+      showToast(result.error || 'Failed to submit ticket', true);
+    }
+  } catch (err) {
+    showToast('Error: ' + err.message, true);
+  }
+}
+
+// ============ DEACTIVATE ACCOUNT ============
+async function deactivateAccount() {
+  if (confirm('WARNING: This will deactivate your account. You will lose access. Are you sure?')) {
+    const reason = prompt('Please provide a reason for deactivation:');
+    if (reason !== null) {
+      try {
+        const response = await fetch('/api/deactivate-account', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ reason: reason })
+        });
+        const result = await response.json();
+        if (result.success) {
+          showToast(result.message);
+          setTimeout(() => window.location.href = '/logout', 2000);
+        } else {
+          showToast(result.error || 'Deactivation failed', true);
+        }
+      } catch (err) {
+        showToast('Error: ' + err.message, true);
+      }
+    }
+  }
+}
+</script>
+</body>
+</html>
