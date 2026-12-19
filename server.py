@@ -30,41 +30,41 @@ USERS = {
         "status": "active",
         "created_at": "2024-01-01"
     },
-    "john": {
+    "user1": {
         "password": "letmein",
         "role": "client",
-        "fullname": "John Smith",
-        "email": "john@email.com",
+        "fullname": "Demo User One",
+        "email": "user1@example.com",
         "account_number": "ACC000002",
         "balance": 12430.50,
         "status": "active",
         "created_at": "2024-01-15"
     },
-    "alice": {
+    "user2": {
         "password": "qwerty",
         "role": "client",
-        "fullname": "Alice Johnson",
-        "email": "alice@email.com",
+        "fullname": "Demo User Two",
+        "email": "user2@example.com",
         "account_number": "ACC000003",
         "balance": 8750.25,
         "status": "active",
         "created_at": "2024-02-01"
     },
-    "bob": {
+    "user3": {
         "password": "123456",
         "role": "client",
-        "fullname": "Bob Williams",
-        "email": "bob@email.com",
+        "fullname": "Demo User Three",
+        "email": "user3@example.com",
         "account_number": "ACC000004",
         "balance": 5200.00,
         "status": "active",
         "created_at": "2024-02-15"
     },
-    "sarah": {
+    "user4": {
         "password": "sunshine",
         "role": "client",
-        "fullname": "Sarah Brown",
-        "email": "sarah@email.com",
+        "fullname": "Demo User Four",
+        "email": "user4@example.com",
         "account_number": "ACC000005",
         "balance": 18900.75,
         "status": "active",
@@ -73,8 +73,8 @@ USERS = {
     "manager": {
         "password": "P@ssw0rd1",
         "role": "client",
-        "fullname": "David Manager",
-        "email": "manager@email.com",
+        "fullname": "Demo Manager",
+        "email": "manager@example.com",
         "account_number": "ACC000006",
         "balance": 34200.00,
         "status": "active",
